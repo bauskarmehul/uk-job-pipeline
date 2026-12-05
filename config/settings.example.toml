@@ -1,0 +1,101 @@
+# Pipeline settings — single source of truth for the daily pipeline.
+# Copy to config/settings.toml and edit. Personal facts live in config/profile/ (git-ignored).
+
+[paths]
+cv_md         = 'config/profile/cv.md'            # your master CV in markdown: the ONLY source of facts
+resumes_root  = 'output/resumes'   # PDFs -> <root>/<YYYY>/<Mon>/
+data_dir      = 'data'          # relative to JA_Auto root
+shortlist_dir = 'shortlists'
+
+[search]
+# LinkedIn is used for DISCOVERY ONLY. Never Easy Apply.
+queries = [
+  "Senior Solutions Engineer",
+  "Solutions Engineer",
+  "Solutions Consultant",
+  "Pre-Sales Engineer",
+  "Forward Deployed Engineer",
+  "Solutions Architect",
+  "Technical Product Manager",
+  "Product Manager",
+  "Product Owner",
+  "Technical Business Analyst",
+]
+locations   = ["United Kingdom"]   
+jobage_days = 3          # only postings from the last N days
+max_pages   = 2          # 10 results per page per query
+delay_min_s = 4.0        # polite random delay between LinkedIn requests
+delay_max_s = 9.0
+max_details_per_run = 60 # cap on job-detail fetches per run
+
+[filters]
+salary_floor_gbp = 45000
+require_external_apply = true   # drop Easy Apply / no company-site link
+require_uk_sponsor     = true   # company must match the Home Office sponsor register
+title_exclude = [
+  "intern", "internship", "graduate", "apprentice", "junior",
+  "account executive", "business development", "sdr", "bdr", "sales development",
+  "head of", "director", "vice president", "vp ",
+  "recruiter", "marketing manager",
+]
+# Case-insensitive regexes searched in the job description. Any hit = hard stop.
+hard_stop_patterns = [
+  '\b(sc|dv|security)[ -]?clear(ed|ance)\b',
+  'eligible (for|to obtain) (sc|dv|security)',
+  '\b5\+? years?\W{0,3}(continuous )?(uk )?residen',
+  'unable to (offer|provide) (visa )?sponsorship',
+  'not able to (offer|provide) (visa )?sponsorship',
+  'do(es)? not (offer|provide) (visa )?sponsorship',
+  'no (visa )?sponsorship',
+  'without (the need for )?(visa )?sponsorship',
+  'cannot sponsor',
+  '(british|uk) (citizens?|nationals?) only',
+  'fluent (in )?(german|french|spanish|italian|dutch|arabic|mandarin|japanese|portuguese)',
+]
+
+[sponsor_aliases]   # LinkedIn company name -> name on the Home Office register
+"Amazon Web Services" = "Amazon UK Services Ltd"
+"AWS"                 = "Amazon UK Services Ltd"
+"Amazon"              = "Amazon UK Services Ltd"
+"Google"              = "Google UK Limited"
+"Meta"                = "Facebook UK Ltd"
+
+[answers]   # standard answers for company application forms
+full_name        = "Your Name"
+email            = "you@example.com"
+phone            = "+44 7000 000000"
+linkedin         = "https://linkedin.com/in/your-handle"
+location         = "London, UK"
+notice_period    = "1 month"
+needs_sponsorship = "Yes"
+hear_about       = "LinkedIn"
+visa_status      = "UK Graduate visa with full right to work until <date>; will need Skilled Worker sponsorship after that."
+salary_policy    = "per-role: quote the advertised band or a market benchmark, phrased 'flexible / open to discussion'; never below salary_floor_gbp"
+relocation       = "Based in London, UK; open to relocation within the UK"
+
+[networking]   # referral outreach + post engagement (sent only after daily batch approval)
+enabled             = true
+target_priority     = ["first_degree_at_company", "peer_same_role", "alumni"]
+alumni_schools      = ["Your University", "Your Previous Employer"]
+people_per_company  = 3
+max_connects_per_day = 18       # stay well under LinkedIn's ~100-200/week invite limit
+max_comments_per_day = 5
+referral_wait_days  = 0
+apply_mode          = "parallel"  # "parallel" = apply immediately + send referral asks; "referral_first" = wait referral_wait_days
+connect_note_max_chars = 200    # free-account note limit
+send_mode           = "claude_after_batch_approval"   # via user's logged-in Chrome
+
+[startups]   # funded-startup discovery source 
+max_pages        = 40
+max_age_months   = 18
+min_amount_gbp   = 3000000
+max_amount_gbp   = 500000000
+exclude_rounds   = ["grant", "debt"]
+cache_hours      = 24
+delay_min_s      = 2.0
+delay_max_s      = 4.0
+ats_delay_s      = 1.0
+usd_gbp          = 0.79
+eur_gbp          = 0.85
+shortlist_size   = 25
+role_keywords    = ["solutions engineer", "solution engineer", "solutions consultant", "solution consultant", "solutions architect", "pre-sales", "presales", "sales engineer", "implementation", "technical account", "customer engineer", "product manager", "product owner", "technical product", "business analyst", "ai engineer", "deployment"]

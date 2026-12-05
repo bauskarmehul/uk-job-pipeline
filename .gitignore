@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.agy/
+# personal data: never commit
+config/settings.toml
+config/profile/*.md
+!config/profile/*.example.md
+data/
+applications/
+outreach/
+shortlists/
+output/
+*.pdf

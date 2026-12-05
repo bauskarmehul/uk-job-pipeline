@@ -1,0 +1,3 @@
+# Proper nouns / official titles that legitimately contain dashes or "banned" words.
+# One per line, matched case-insensitively. Per-application extras go in <application folder>/allow.txt
+Example Ltd - Official Company Name
