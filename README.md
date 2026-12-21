@@ -76,6 +76,35 @@ python outreach.py due
 python log_applied.py Acme "Solutions Engineer" https://boards.greenhouse.io/acme/jobs/12345 output\resumes\2026\Dec\Acme_SE.pdf
 ```
 
+## LinkedIn MCP server
+
+`linkedin_mcp.py` exposes the LinkedIn and outreach parts of the pipeline as MCP tools, so Claude can call them directly instead of driving a browser for those steps.
+
+| Tool | What it does |
+| --- | --- |
+| `linkedin_search_jobs` | Public guest job search (10 per page), with the title filter and already-applied flags applied |
+| `linkedin_get_job` | Full description, criteria and company-site apply link for a job id or `/jobs/view/` URL, plus the pipeline's filter verdict |
+| `check_uk_sponsor` | Home Office Skilled Worker sponsor register lookup |
+| `outreach_add` / `outreach_list` / `outreach_mark` | Read and update `data/outreach.json` |
+| `outreach_summary` | Today's remaining quota, per-company state, and companies ready to apply |
+| `outreach_drafts_markdown` | Writes `shortlists/<date>-outreach.md` for batch approval |
+
+Setup:
+
+```powershell
+pip install -r requirements-mcp.txt
+# Claude Code picks up .mcp.json in the repo root automatically, or register it yourself:
+claude mcp add uk-job-pipeline -- python linkedin_mcp.py
+```
+
+Guardrails built into the server:
+
+- No LinkedIn login, cookies or passwords. Job data comes from the same public guest pages `discover.py` uses, with the same polite delays.
+- `outreach_mark` refuses `approved`. You approve batches yourself with `python outreach.py approve-all`.
+- `outreach_mark ... sent` is refused unless the item is approved and within today's `[networking]` cap.
+
+Not covered: people search, connection requests, messages, comments and reading notifications. LinkedIn has no public API for these on personal accounts, so they still go through your logged-in browser (see `PLAYBOOK.md`).
+
 ## Configuration
 
 Main sections in `config/settings.toml`:

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "uk-job-pipeline": {
+      "command": "python",
+      "args": ["linkedin_mcp.py"]
+    }
+  }
+}

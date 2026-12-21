@@ -8,7 +8,8 @@ agy (junior) drafts documents/messages; Claude reviews everything before the use
   every defect found (and its fix) goes in `IMPROVEMENTS.md`.
 - Nothing outward-facing (connection request, message, comment, application) happens before the user
   approves that day's batch. Approval covers exactly the items listed in that day's files, nothing else.
-- LinkedIn: discovery via `discover.py` (public pages, no login). Networking via the user's logged-in Chrome,
+- LinkedIn: discovery via `discover.py` (public pages, no login). For ad-hoc job lookups, sponsor checks and
+  outreach tracking, prefer the `uk-job-pipeline` MCP tools (`linkedin_mcp.py`) over Chrome or shell commands. Networking via the user's logged-in Chrome,
   human pace (≥ 30–90 s between sends), within `[networking]` caps. **On any LinkedIn warning, restriction
   notice, CAPTCHA or "unusual activity" page: stop all LinkedIn actions and tell the user. Never work around it.**
 - Never Easy Apply. Applications only on the company's own site/ATS.
